@@ -1,0 +1,2157 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lãnh Đạo Quá Trình Đấu Tranh Giành Chính Quyền 1930–1945</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@300;400;600;700&family=Roboto:wght@400;700&display=swap&subset=vietnamese"
+        rel="stylesheet">
+    <style>
+        /* ===== ROOT VARIABLES ===== */
+        :root {
+            --red: #B71C1C;
+            --red-dark: #7F0000;
+            --red-light: #EF5350;
+            --gold: #D4A017;
+            --gold-light: #FFD54F;
+            --cream: #FAF3E0;
+            --dark: #1A1A2E;
+            --charcoal: #2C2C3E;
+            --text: #2A1810;
+            --muted: #8B6914;
+            --white: #FFFFFF;
+        }
+
+        /* ===== RESET & BASE ===== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Roboto', 'Libre Baskerville', Georgia, serif;
+            background: var(--dark);
+            color: var(--cream);
+            overflow-x: hidden;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--red);
+            border-radius: 3px;
+        }
+
+        /* ===== NOISE TEXTURE OVERLAY ===== */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.4;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: var(--dark);
+            padding: 2rem;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 20% 50%, rgba(183, 28, 28, 0.25) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 80% at 80% 30%, rgba(212, 160, 23, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse 100% 100% at 50% 100%, rgba(127, 0, 0, 0.3) 0%, transparent 60%);
+        }
+
+        .hero-star {
+            font-size: clamp(120px, 20vw, 220px);
+            line-height: 1;
+            color: var(--gold);
+            text-shadow: 0 0 80px rgba(212, 160, 23, 0.4), 0 0 160px rgba(212, 160, 23, 0.15);
+            animation: starPulse 4s ease-in-out infinite;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes starPulse {
+
+            0%,
+            100% {
+                text-shadow: 0 0 80px rgba(212, 160, 23, 0.4), 0 0 160px rgba(212, 160, 23, 0.15);
+                transform: scale(1);
+            }
+
+            50% {
+                text-shadow: 0 0 120px rgba(212, 160, 23, 0.6), 0 0 240px rgba(212, 160, 23, 0.25);
+                transform: scale(1.03);
+            }
+        }
+
+        .hero-label {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(11px, 1.5vw, 14px);
+            letter-spacing: 0.4em;
+            color: var(--gold);
+            text-transform: uppercase;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.3s ease forwards;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 6vw, 72px);
+            font-weight: 900;
+            text-align: center;
+            line-height: 1.1;
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.5s ease forwards;
+        }
+
+        .hero-title .line1 {
+            color: var(--white);
+            display: block;
+        }
+
+        .hero-title .line2 {
+            color: var(--white);
+            display: block;
+        }
+
+        .hero-title .line3 {
+            color: var(--gold);
+            display: block;
+            font-size: clamp(40px, 8vw, 96px);
+            text-shadow: 0 0 40px rgba(212, 160, 23, 0.3);
+        }
+
+        .hero-subtitle {
+            font-family: 'Libre Baskerville', serif;
+            font-style: italic;
+            color: rgba(250, 243, 224, 0.6);
+            font-size: clamp(13px, 1.8vw, 17px);
+            text-align: center;
+            max-width: 600px;
+            margin-top: 1.5rem;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.7s ease forwards;
+        }
+
+        .hero-divider {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 2rem auto;
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.9s ease forwards;
+        }
+
+        .scroll-cta {
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            animation: fadeUp 0.8s 1.1s ease forwards;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(250, 243, 224, 0.5);
+            font-family: 'Oswald', sans-serif;
+            font-size: 12px;
+            letter-spacing: 0.2em;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        .scroll-arrow {
+            width: 24px;
+            height: 24px;
+            border-right: 2px solid var(--gold);
+            border-bottom: 2px solid var(--gold);
+            transform: rotate(45deg);
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: rotate(45deg) translateY(0);
+            }
+
+            50% {
+                transform: rotate(45deg) translateY(6px);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== NAV ===== */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 0.8rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(26, 26, 46, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212, 160, 23, 0.15);
+            transform: translateY(-100%);
+            transition: transform 0.4s ease;
+        }
+
+        .nav.visible {
+            transform: translateY(0);
+        }
+
+        .nav-brand {
+            font-family: 'Oswald', sans-serif;
+            font-size: 13px;
+            letter-spacing: 0.15em;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.3rem;
+            list-style: none;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .nav-links a {
+            font-family: 'Oswald', sans-serif;
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            color: rgba(250, 243, 224, 0.6);
+            text-decoration: none;
+            padding: 0.3rem 0.6rem;
+            border-radius: 3px;
+            transition: all 0.2s;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+            background: rgba(212, 160, 23, 0.1);
+        }
+
+        /* ===== TIMELINE INTRO ===== */
+        .timeline-intro {
+            background: var(--charcoal);
+            padding: 5rem 2rem;
+            position: relative;
+        }
+
+        .timeline-intro::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--red-dark), var(--red), var(--gold), var(--red), var(--red-dark));
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-eyebrow {
+            font-family: 'Oswald', sans-serif;
+            font-size: 12px;
+            letter-spacing: 0.4em;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+            display: block;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(24px, 4vw, 40px);
+            font-weight: 700;
+            color: var(--cream);
+        }
+
+        .timeline-preview {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-preview .preview-card {
+            position: relative;
+            display: inline-block;
+            max-width: 90vw;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .timeline-preview img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .timeline-preview .card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem 1.5rem;
+            background: linear-gradient(180deg, transparent 0%, rgba(26,26,46,0.8) 80%);
+            color: var(--cream);
+            text-align: left;
+        }
+
+        .timeline-preview .card-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .timeline-preview .card-subtitle {
+            font-size: 14px;
+            margin-top: 0.3rem;
+            opacity: 0.85;
+        }
+
+        .timeline-row {
+            display: flex;
+            gap: 0;
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline-row {
+            display: flex;
+            gap: 0;
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline-row::before {
+            content: '';
+            position: absolute;
+            top: 28px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--red-dark), var(--gold), var(--red-dark));
+        }
+
+        .tl-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 0.5rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .tl-item:hover {
+            transform: translateY(-4px);
+        }
+
+        .tl-dot {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--red-dark);
+            border: 3px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Oswald', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--gold);
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .tl-item:hover .tl-dot {
+            background: var(--red);
+            box-shadow: 0 0 20px rgba(183, 28, 28, 0.5);
+        }
+
+        .tl-year {
+            font-family: 'Oswald', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gold);
+            margin-top: 0.7rem;
+        }
+
+        .tl-label {
+            font-size: 11px;
+            color: rgba(250, 243, 224, 0.55);
+            text-align: center;
+            margin-top: 0.3rem;
+            line-height: 1.4;
+        }
+
+        /* ===== PERIOD SECTIONS ===== */
+        .period {
+            padding: 5rem 0;
+            position: relative;
+            /* hide until selected */
+            display: none;
+        }
+
+        .period.active {
+            display: block;
+        }
+
+        .period:nth-child(odd) {
+            background: var(--dark);
+        }
+
+        .period:nth-child(even) {
+            background: #16162a;
+        }
+
+        .period::before {
+            content: attr(data-roman);
+            position: absolute;
+            right: -0.05em;
+            top: 50%;
+            transform: translateY(-50%);
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(100px, 18vw, 220px);
+            font-weight: 900;
+            color: rgba(212, 160, 23, 0.04);
+            line-height: 1;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .period-header {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 2rem;
+            align-items: start;
+            margin-bottom: 3rem;
+        }
+
+        .period-num {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(60px, 10vw, 100px);
+            font-weight: 900;
+            color: var(--red);
+            line-height: 0.9;
+            text-shadow: 0 0 40px rgba(183, 28, 28, 0.3);
+            padding-top: 0.1em;
+        }
+
+        .period-meta {
+            padding-top: 0.5rem;
+        }
+
+        .period-dates {
+            font-family: 'Oswald', sans-serif;
+            font-size: 13px;
+            letter-spacing: 0.3em;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .period-name {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(20px, 3.5vw, 32px);
+            font-weight: 700;
+            color: var(--cream);
+            line-height: 1.2;
+            margin-bottom: 0.8rem;
+        }
+
+        .period-tagline {
+            font-style: italic;
+            color: rgba(250, 243, 224, 0.5);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .period-divider {
+            height: 2px;
+            background: linear-gradient(90deg, var(--red), transparent);
+            margin-bottom: 3rem;
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .content-grid.full {
+            grid-template-columns: 1fr;
+        }
+
+        /* Chapter Cards */
+        .chapter {
+            background: rgba(250, 243, 224, 0.04);
+            border: 1px solid rgba(212, 160, 23, 0.12);
+            border-left: 3px solid var(--red);
+            border-radius: 0 8px 8px 0;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .chapter:hover {
+            background: rgba(250, 243, 224, 0.07);
+            border-color: rgba(212, 160, 23, 0.3);
+            transform: translateX(4px);
+        }
+
+        .chapter-num {
+            font-family: 'Oswald', sans-serif;
+            font-size: 11px;
+            letter-spacing: 0.3em;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+        }
+
+        .chapter-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--cream);
+            margin-bottom: 0.8rem;
+            line-height: 1.35;
+        }
+
+        .chapter p {
+            font-size: 13.5px;
+            line-height: 1.8;
+            color: rgba(250, 243, 224, 0.7);
+        }
+
+        /* Key facts bar */
+        .key-facts {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+            padding: 1.2rem 1.5rem;
+            background: rgba(183, 28, 28, 0.08);
+            border: 1px solid rgba(183, 28, 28, 0.2);
+            border-radius: 8px;
+        }
+
+        .key-fact {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .kf-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gold);
+            flex-shrink: 0;
+        }
+
+        .key-fact span {
+            font-family: 'Oswald', sans-serif;
+            font-size: 13px;
+            color: rgba(250, 243, 224, 0.75);
+            letter-spacing: 0.02em;
+        }
+
+        /* ===== VIDEO BLOCK ===== */
+        .video-block {
+            margin: 2.5rem 0;
+            position: relative;
+        }
+
+        .video-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .video-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .video-label {
+            font-family: 'Oswald', sans-serif;
+            font-size: 12px;
+            letter-spacing: 0.3em;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        .video-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            color: var(--cream);
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 160, 23, 0.2);
+            background: #000;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* ===== QUOTE BLOCK ===== */
+        .quote-block {
+            position: relative;
+            padding: 2rem 2rem 2rem 3rem;
+            background: rgba(183, 28, 28, 0.06);
+            border-left: 4px solid var(--gold);
+            border-radius: 0 8px 8px 0;
+            margin: 2rem 0;
+        }
+
+        .quote-block::before {
+            content: '❝';
+            position: absolute;
+            left: 0.8rem;
+            top: 1rem;
+            font-size: 28px;
+            color: var(--gold);
+            opacity: 0.6;
+            line-height: 1;
+        }
+
+        .quote-block p {
+            font-style: italic;
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--cream);
+            margin-bottom: 0.8rem;
+        }
+
+        .quote-attr {
+            font-family: 'Oswald', sans-serif;
+            font-size: 12px;
+            letter-spacing: 0.15em;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        /* ===== QUIZ ===== */
+        .quiz-block {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.95), rgba(44, 44, 62, 0.95));
+            border: 1px solid rgba(212, 160, 23, 0.2);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 3rem;
+        }
+
+        .quiz-header {
+            background: linear-gradient(90deg, var(--red-dark), var(--red));
+            padding: 1.2rem 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .quiz-title-row {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .quiz-icon {
+            font-size: 20px;
+        }
+
+        .quiz-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 16px;
+            letter-spacing: 0.1em;
+            color: var(--white);
+            text-transform: uppercase;
+        }
+
+        .quiz-progress-text {
+            font-family: 'Oswald', sans-serif;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .quiz-body {
+            padding: 2rem 1.8rem;
+        }
+
+        .question-area {
+            display: none;
+        }
+
+        .question-area.active {
+            display: block;
+        }
+
+        .question-number {
+            font-family: 'Oswald', sans-serif;
+            font-size: 11px;
+            letter-spacing: 0.3em;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 0.6rem;
+        }
+
+        .question-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+            color: var(--cream);
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+        }
+
+        .options {
+            display: grid;
+            gap: 0.6rem;
+        }
+
+        .option-btn {
+            background: rgba(250, 243, 224, 0.05);
+            border: 1px solid rgba(250, 243, 224, 0.12);
+            border-radius: 8px;
+            padding: 0.9rem 1.2rem;
+            color: rgba(250, 243, 224, 0.8);
+            font-family: 'Libre Baskerville', serif;
+            font-size: 13.5px;
+            line-height: 1.5;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: rgba(250, 243, 224, 0.1);
+            border-color: rgba(212, 160, 23, 0.4);
+            transform: translateX(4px);
+        }
+
+        .option-label {
+            font-family: 'Oswald', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--gold);
+            flex-shrink: 0;
+            margin-top: 1px;
+            min-width: 16px;
+        }
+
+        .option-btn.correct {
+            background: rgba(46, 125, 50, 0.2);
+            border-color: #4CAF50;
+            color: #A5D6A7;
+        }
+
+        .option-btn.wrong {
+            background: rgba(183, 28, 28, 0.2);
+            border-color: var(--red-light);
+            color: #EF9A9A;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .feedback-box {
+            margin-top: 1rem;
+            padding: 1rem 1.2rem;
+            border-radius: 8px;
+            font-size: 13.5px;
+            line-height: 1.6;
+            display: none;
+        }
+
+        .feedback-box.show {
+            display: block;
+        }
+
+        .feedback-box.correct-fb {
+            background: rgba(46, 125, 50, 0.15);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            color: #A5D6A7;
+        }
+
+        .feedback-box.wrong-fb {
+            background: rgba(183, 28, 28, 0.15);
+            border: 1px solid rgba(239, 83, 80, 0.3);
+            color: #EF9A9A;
+        }
+
+        .quiz-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .quiz-btn {
+            font-family: 'Oswald', sans-serif;
+            font-size: 13px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 0.7rem 1.8rem;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quiz-btn.primary {
+            background: var(--red);
+            color: var(--white);
+        }
+
+        .quiz-btn.primary:hover {
+            background: var(--red-dark);
+            transform: translateY(-1px);
+        }
+
+        .quiz-btn.secondary {
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+        }
+
+        .quiz-btn.secondary:hover {
+            background: rgba(212, 160, 23, 0.1);
+        }
+
+        .progress-bar-wrap {
+            background: rgba(250, 243, 224, 0.08);
+            border-radius: 99px;
+            height: 4px;
+            flex: 1;
+            min-width: 100px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--red), var(--gold));
+            border-radius: 99px;
+            transition: width 0.5s ease;
+        }
+
+        .score-board {
+            text-align: center;
+            padding: 2rem;
+            display: none;
+        }
+
+        .score-board.show {
+            display: block;
+        }
+
+        .score-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 72px;
+            font-weight: 900;
+            color: var(--gold);
+            line-height: 1;
+            text-shadow: 0 0 30px rgba(212, 160, 23, 0.4);
+        }
+
+        .score-label {
+            font-family: 'Oswald', sans-serif;
+            font-size: 14px;
+            letter-spacing: 0.2em;
+            color: rgba(250, 243, 224, 0.6);
+            text-transform: uppercase;
+            margin-top: 0.5rem;
+        }
+
+        .score-msg {
+            font-size: 15px;
+            color: var(--cream);
+            margin-top: 1rem;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        /* ===== CONCLUSION ===== */
+        .conclusion {
+            background: var(--dark);
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .conclusion::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(183, 28, 28, 0.2) 0%, transparent 70%);
+        }
+
+        .lessons-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            max-width: 900px;
+            margin: 3rem auto 0;
+        }
+
+        .lesson-card {
+            background: rgba(250, 243, 224, 0.04);
+            border: 1px solid rgba(212, 160, 23, 0.15);
+            border-radius: 12px;
+            padding: 1.8rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .lesson-card:hover {
+            background: rgba(250, 243, 224, 0.08);
+            border-color: rgba(212, 160, 23, 0.35);
+            transform: translateY(-4px);
+        }
+
+        .lesson-num {
+            font-family: 'Oswald', sans-serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: rgba(183, 28, 28, 0.15);
+            position: absolute;
+            bottom: 0.5rem;
+            right: 1rem;
+            line-height: 1;
+            user-select: none;
+        }
+
+        .lesson-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 0.6rem;
+            line-height: 1.35;
+        }
+
+        .lesson-text {
+            font-size: 13px;
+            line-height: 1.7;
+            color: rgba(250, 243, 224, 0.65);
+        }
+
+        /* ===== FOOTER ===== */
+        .site-footer {
+            background: #0D0D1A;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(212, 160, 23, 0.1);
+        }
+
+        .footer-star {
+            font-size: 36px;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .footer-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: var(--cream);
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-sub {
+            font-size: 12px;
+            color: rgba(250, 243, 224, 0.3);
+            letter-spacing: 0.1em;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .lessons-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .period-header {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+
+            .period-num {
+                font-size: 50px;
+            }
+
+            .tl-label {
+                display: none;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .timeline-row::before {
+                display: none;
+            }
+
+            .key-facts {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav class="nav" id="mainNav">
+        <div class="nav-brand">★ Cách Mạng 1930–1945</div>
+        <ul class="nav-links">
+            <li><a href="#phan1">I</a></li>
+            <li><a href="#phan2">II</a></li>
+            <li><a href="#phan3">III</a></li>
+            <li><a href="#phan4">IV</a></li>
+            <li><a href="#phan5">V</a></li>
+            <li><a href="#phan6">VI</a></li>
+            <li><a href="#ketluan">Kết Luận</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-star">★</div>
+        <span class="hero-label">Đảng Cộng Sản Việt Nam</span>
+        <h1 class="hero-title">
+            <span class="line1">Lãnh Đạo Quá Trình</span>
+            <span class="line2">Đấu Tranh Giành Chính Quyền</span>
+            <span class="line3">1930 – 1945</span>
+        </h1>
+        <div class="hero-divider"></div>
+        <p class="hero-subtitle">Từ Cao Trào Cách Mạng đến Cách Mạng Tháng Tám Thành Công</p>
+        <div class="scroll-cta" onclick="document.getElementById('timeline').scrollIntoView({behavior:'smooth'})">
+            <span>KHÁM PHÁ</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- TIMELINE OVERVIEW -->
+    <section class="timeline-intro" id="timeline">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-eyebrow">Tổng quan</span>
+                <h2 class="section-title">15 Năm Lịch Sử Hào Hùng</h2>
+            </div>
+            <!-- preview card shown when a timeline item is clicked -->
+            <div class="timeline-preview reveal" id="timeline-preview">
+                <div class="preview-card">
+                    <img id="timeline-img" src="" alt="" />
+                    <div class="card-overlay">
+                        <div class="card-title" id="preview-title"></div>
+                        <div class="card-subtitle" id="preview-subtitle"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-row reveal">
+                <div class="tl-item" data-target="phan1" data-img="https://cdn-images.vtv.vn/zoom/700_438/2020/6/8/photo-1-15916299088202067720891.jpg" data-title="Phần I" data-desc="Ra đời của Đảng">
+                    <div class="tl-dot">PHẦN<br>I</div>
+                    <div class="tl-year">1930</div>
+                    <div class="tl-label">Ra đời<br>của Đảng</div>
+                </div>
+                <div class="tl-item" data-target="phan2" data-img="https://i0.wp.com/tapchisonglam.vn/wp-content/uploads/2025/09/Xo-viet-NT.jpg?ssl=1" data-title="Phần II" data-desc="Xô Viết Nghệ Tĩnh">
+                    <div class="tl-dot">PHẦN<br>II</div>
+                    <div class="tl-year">1930–1931</div>
+                    <div class="tl-label">Xô Viết<br>Nghệ Tĩnh</div>
+                </div>
+                <div class="tl-item" data-target="phan3" data-img="https://vietjack.com/giai-bai-tap-lich-su-12/images/ly-thuyet-phong-trao-cach-mang-1930-1935-1.PNG" data-title="Phần III" data-desc="Thoái trào và Phục hồi">
+                    <div class="tl-dot">PHẦN<br>III</div>
+                    <div class="tl-year">1932–1935</div>
+                    <div class="tl-label">Thoái trào<br>& Phục hồi</div>
+                </div>
+                <div class="tl-item" data-target="phan4" data-img="https://dinhnghia.com.vn/wp-content/uploads/2022/08/phong-trao-dan-chu-1936-den-1939.3.webp" data-title="Phần IV" data-desc="Cao trào Dân chủ">
+                    <div class="tl-dot">PHẦN<br>IV</div>
+                    <div class="tl-year">1936–1939</div>
+                    <div class="tl-label">Cao trào<br>Dân chủ</div>
+                </div>
+                <div class="tl-item" data-target="phan5" data-img="https://media.thanhtra.com.vn/public/data/images/0/2020/08/26/thangbientap/8a1.jpg?w=600&h=400" data-title="Phần V" data-desc="Chuyển hướng Chiến lược">
+                    <div class="tl-dot">PHẦN<br>V</div>
+                    <div class="tl-year">1939–1941</div>
+                    <div class="tl-label">Chuyển hướng<br>Chiến lược</div>
+                </div>
+                <div class="tl-item" data-target="phan6" data-img="https://vnp.1cdn.vn/2023/08/18/ttxvn_19thang8-3-.jpg" data-title="Phần VI" data-desc="Tổng Khởi Nghĩa">
+                    <div class="tl-dot">PHẦN<br>VI</div>
+                    <div class="tl-year">1941–1945</div>
+                    <div class="tl-label">Tổng Khởi<br>Nghĩa</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== PHẦN I ===================== -->
+    <section class="period" id="phan1" data-roman="I">
+        <div class="container">
+            <div class="period-header reveal">
+                <div class="period-num">I</div>
+                <div class="period-meta">
+                    <span class="period-dates">1930</span>
+                    <h2 class="period-name">Bối Cảnh Lịch Sử và Sự Ra Đời của Đảng</h2>
+                    <p class="period-tagline">Từ khủng hoảng đường lối đến ánh sáng của chủ nghĩa Mác–Lênin</p>
+                </div>
+            </div>
+            <div class="period-divider"></div>
+
+            <div class="key-facts reveal">
+                <div class="key-fact">
+                    <div class="kf-dot"></div><span>Hai cuộc khai thác thuộc địa (1897–1914, 1919+)</span>
+                </div>
+                <div class="key-fact">
+                    <div class="kf-dot"></div><span>Hơn 22 vạn công nhân bị bóc lột</span>
+                </div>
+                <div class="key-fact">
+                    <div class="kf-dot"></div><span>3/2/1930 – Ngày thành lập Đảng</span>
+                </div>
+                <div class="key-fact">
+                    <div class="kf-dot"></div><span>Hội nghị tại Cửu Long, Hồng Kông</span>
+                </div>
+            </div>
+
+            <div class="content-grid reveal">
+                <div class="chapter">
+                    <div class="chapter-num">Chương 1</div>
+                    <div class="chapter-title">Việt Nam dưới ách thực dân Pháp đầu thế kỷ XX</div>
+                    <p>Pháp thực hiện chính sách độc quyền kinh tế: muối, rượu, thuốc phiện; đồn điền cao su, mỏ than sử
+                        dụng lao động cưỡng bức. Chính sách chia để trị tạo ra mâu thuẫn gay gắt giữa toàn dân tộc với
+                        thực dân.</p>
+                </div>
+                <div class="chapter">
+                    <div class="chapter-num">Chương 2</div>
+                    <div class="chapter-title">Phong trào yêu nước và cách mạng trước 1930</div>
+                    <p>Phong trào Cần Vương, Đông Du, Việt Nam Quốc Dân Đảng đều thất bại. Năm 1911, Nguyễn Ái Quốc ra
+                        đi tìm đường cứu nước. Năm 1920, Người đọc Luận cương của Lênin và tìm ra con đường đúng đắn.
+                    </p>
+                </div>
+            </div>
+
+            <div class="chapter reveal">
+                <div class="chapter-num">Chương 3</div>
+                <div class="chapter-title">Hội nghị Thành lập Đảng Cộng sản Việt Nam (3/2/1930)</div>
+                <p>Ba tổ chức cộng sản (Đông Dương, An Nam, Đông Dương Cộng sản Liên đoàn) được hợp nhất. Hội nghị tại
+                    Hồng Kông thông qua <em>Chính cương vắn tắt</em>, <em>Sách lược vắn tắt</em> do Nguyễn Ái Quốc soạn
+                    thảo. Đây là bước ngoặt vĩ đại – lần đầu tiên giai cấp công nhân Việt Nam có đội tiên phong của
+                    mình.</p>
+            </div>
+
+            <div class="video-block reveal">
+                <div class="video-header">
+                    <div class="video-icon">▶</div>
+                    <div>
+                        <div class="video-label">Video tư liệu</div>
+                        <div class="video-title">Lịch sử thành lập Đảng Cộng sản Việt Nam</div>
+                    </div>
+                </div>
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/6lL5TfVt80M" title="Lịch sử thành lập Đảng CSVN"
+                        allowfullscreen loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <!-- QUIZ I -->
+            <div class="quiz-block reveal" id="quiz1">
+                <div class="quiz-header">
+                    <div class="quiz-title-row">
+                        <span class="quiz-icon">📝</span>
+                        <span class="quiz-title">Kiểm tra – Phần I</span>
+                    </div>
+                    <span class="quiz-progress-text" id="q1-prog">Câu 1 / 4</span>
+                </div>
+                <div class="quiz-body">
+                    <div id="q1-questions"></div>
+                    <div class="score-board" id="q1-score">
+                        <div class="score-num" id="q1-score-num">0/4</div>
+                        <div class="score-label">Điểm số của bạn</div>
+                        <div class="score-msg" id="q1-score-msg"></div>
+                        <br>
+                        <button class="quiz-btn secondary" onclick="resetQuiz('q1')">Làm lại</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== PHẦN II ===================== -->
+    <section class="period" id="phan2" data-roman="II">
+        <div class="container">
+            <div class="period-header reveal">
+                <div class="period-num">II</div>
+                <div class="period-meta">
+                    <span class="period-dates">1930 – 1931</span>
+                    <h2 class="period-name">Cao Trào Cách Mạng và Xô Viết Nghệ Tĩnh</h2>
+                    <p class="period-tagline">Hình thức chính quyền nhân dân đầu tiên trong lịch sử</p>
+                </div>
+            </div>
+            <div class="period-divider"></div>
+
+            <div class="key-facts reveal">
+                <div class="key-fact">
+                    <div class="kf-dot"></div><span>1/5/1930 – Biểu tình nhân Quốc tế Lao động</span>
+                </div>
+                <div class="key-fact">
+                    <div class="kf-dot"></div><span>12/9/1930 – Pháp ném bom Hưng Nguyên, 217 người chết</span>
+                </div>
+                <div class="key-fact">
+                    <div class="kf-dot"></div><span>Xô Viết làng xã tồn tại 5–6 tháng</span>
+                </div>
+                <div class="key-fact">
+                    <div class="kf-dot"></div><span>Liên minh công–nông lần đầu thực hiện</span>
+                </div>
+            </div>
+
+            <div class="content-grid reveal">
+                <div class="chapter">
+                    <div class="chapter-num">Chương 4</div>
+                    <div class="chapter-title">Phong trào đấu tranh của công nhân và nông dân</div>
+                    <p>Khủng hoảng kinh tế 1929–1933 đẩy đời sống nhân dân vào cùng cực. Đình công nổ ra ở mỏ Mạo Khê,
+                        nhà máy sợi Nam Định, xi măng Hải Phòng. Nghệ An – Hà Tĩnh trở thành trung tâm của phong trào.
+                    </p>
+                </div>
+                <div class="chapter">
+                    <div class="chapter-num">Chương 5</div>
+                    <div class="chapter-title">Xô Viết Nghệ Tĩnh – Chính quyền cách mạng đầu tiên</div>
+                    <p>Bộ máy tay sai tan rã. Xô Viết chia ruộng đất, bỏ thuế vô lý, mở lớp học xóa mù chữ, thành lập
+                        đội tự vệ đỏ. Đây là bằng chứng về khả năng tự tổ chức của nhân dân lao động.</p>
+                </div>
+            </div>
+
+            <div class="quote-block reveal">
+                <p>Phong trào 1930–1931 có quy mô rộng lớn chưa từng có trong lịch sử. Giai cấp công nhân và nông dân
+                    liên kết chặt chẽ với nhau trong đấu tranh, thực hiện liên minh công–nông mà Đảng chủ trương.</p>
+                <div class="quote-attr">— Lịch sử Đảng Cộng sản Việt Nam</div>
+            </div>
+
+            <div class="video-block reveal">
+                <div class="video-header">
+                    <div class="video-icon">▶</div>
+                    <div>
+                        <div class="video-label">Video tư liệu</div>
+                        <div class="video-title">Phong trào Xô Viết Nghệ Tĩnh 1930–1931</div>
+                    </div>
+                </div>
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/4oqWPiMGn68" title="Xô Viết Nghệ Tĩnh" allowfullscreen
+                        loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <!-- QUIZ II -->
+            <div class="quiz-block reveal" id="quiz2">
+                <div class="quiz-header">
+                    <div class="quiz-title-row">
+                        <span class="quiz-icon">📝</span>
+                        <span class="quiz-title">Kiểm tra – Phần II</span>
+                    </div>
+                    <span class="quiz-progress-text" id="q2-prog">Câu 1 / 4</span>
+                </div>
+                <div class="quiz-body">
+                    <div id="q2-questions"></div>
+                    <div class="score-board" id="q2-score">
+                        <div class="score-num" id="q2-score-num">0/4</div>
+                        <div class="score-label">Điểm số của bạn</div>
+                        <div class="score-msg" id="q2-score-msg"></div>
+                        <br>
+                        <button class="quiz-btn secondary" onclick="resetQuiz('q2')">Làm lại</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== PHẦN III ===================== -->
+    <section class="period" id="phan3" data-roman="III">
+        <div class="container">
+            <div class="period-header reveal">
+                <div class="period-num">III</div>
+                <div class="period-meta">
+                    <span class="period-dates">1932 – 1935</span>
+                    <h2 class="period-name">Thoái Trào và Phục Hồi Lực Lượng</h2>
+                    <p class="period-tagline">Ngọn lửa cách mạng không thể dập tắt</p>
+                </div>
+            </div>
+            <div class="period-divider"></div>
+
+            <div class="key-facts reveal">
+                <div class="key-fact">
+                    <div class="kf-dot"></div><span>1931 – Trần Phú, Lý Tự Trọng... hy sinh</span>
+                </div>
+                <div class="key-fact">
+                    <div class="kf-dot"></div><span>6/1931 – Nguyễn Ái Quốc bị bắt tại Hồng Kông</span>
+                </div>
+                <div class="key-fact">
+                    <div class="kf-dot"></div><span>Nhà tù thành "trường học cách mạng"</span>
+                </div>
+                <div class="key-fact">
+                    <div class="kf-dot"></div><span>3/1935 – Đại hội I tại Ma Cao</span>
+                </div>
+            </div>
+
+            <div class="content-grid reveal">
+                <div class="chapter">
+                    <div class="chapter-num">Chương 7</div>
+                    <div class="chapter-title">Đảng trong giai đoạn khó khăn</div>
+                    <p>Khủng bố trắng tàn bạo. Hàng nghìn đảng viên bị bắt, tra tấn, giết hại. Toàn bộ Ban Chấp hành
+                        Trung ương tan vỡ. Tuy nhiên, đảng viên còn lại kiên trì bám dân, giữ lửa cách mạng.</p>
+                </div>
+                <div class="chapter">
+                    <div class="chapter-num">Chương 8</div>
+                    <div class="chapter-title">Xây dựng lại tổ chức và phục hồi phong trào</div>
+                    <p>Năm 1934, Ban lãnh đạo ở ngoài nước được thành lập. Tháng 3/1935, Đại hội đại biểu lần thứ nhất
+                        tại Ma Cao (Trung Quốc) đánh dấu sự phục hồi hoàn toàn của hệ thống tổ chức Đảng.</p>
+                </div>
+            </div>
+
+            <div class="video-block reveal">
+                <div class="video-header">
+                    <div class="video-icon">▶</div>
+                    <div>
+                        <div class="video-label">Video tư liệu</div>
+                        <div class="video-title">Những chiến sĩ cách mạng kiên trung</div>
+                    </div>
+                </div>
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/NC9CC_6gJXk" title="Chiến sĩ cách mạng" allowfullscreen
+                        loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <!-- QUIZ III -->
+            <div class="quiz-block reveal" id="quiz3">
+                <div class="quiz-header">
+                    <div class="quiz-title-row">
+                        <span class="quiz-icon">📝</span>
+                        <span class="quiz-title">Kiểm tra – Phần III</span>
+                    </div>
+                    <span class="quiz-progress-text" id="q3-prog">Câu 1 / 3</span>
+                </div>
+                <div class="quiz-body">
+                    <div id="q3-questions"></div>
+                    <div class="score-board" id="q3-score">
+                        <div class="score-num" id="q3-score-num">0/3</div>
+                        <div class="score-label">Điểm số của bạn</div>
+                        <div class="score-msg" id="q3-score-msg"></div>
+                        <br>
+                        <button class="quiz-btn secondary" onclick="resetQuiz('q3')">Làm lại</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== PHẦN IV ===================== -->
+    <section class="period" id="phan4" data-roman="IV">
+        <div class="container">
+            <div class="period-header reveal">
+                <div class="period-num">IV</div>
+                <div class="period-meta">
+                    <span class="period-dates">1936 – 1939</span>
+                    <h2 class="period-name">Cao Trào Dân Chủ</h2>
+                    <p class="period-tagline">Đấu tranh công khai hợp pháp – tập hợp lực lượng rộng rãi</p>
+                </div>
+            </div>
+            <div class="period-divider"></div>
+
+            <div class="key-facts reveal">
+                <div class="key-fact">
+                    <div class="kf-dot"></div><span>6/1936 – Mặt trận Bình dân Pháp lên cầm quyền</span>
+                </div>
+                <div class="key-fact">
+                    <div class="kf-dot"></div><span>7/1936 – Hội nghị BCHTW chuyển sang đấu tranh hợp pháp</span>
+                </div>
+                <div class="key-fact">
+                    <div class="kf-dot"></div><span>Phong trào Đông Dương Đại hội 1936</span>
+                </div>
+                <div class="key-fact">
+                    <div class="kf-dot"></div><span>Hàng chục tờ báo tiến bộ ra đời</span>
+                </div>
+            </div>
+
+            <div class="content-grid reveal">
+                <div class="chapter">
+                    <div class="chapter-num">Chương 9</div>
+                    <div class="chapter-title">Mặt trận Bình dân Pháp và tác động</div>
+                    <p>Chính phủ Mặt trận Bình dân ân xá tù chính trị, nới lỏng quyền tự do dân chủ. Đảng chuyển sang
+                        đấu tranh công khai hợp pháp: chống phát xít, đòi dân chủ, cơm áo, hòa bình.</p>
+                </div>
+                <div class="chapter">
+                    <div class="chapter-num">Chương 10–11</div>
+                    <div class="chapter-title">Phong trào dân chủ công khai 1936–1939</div>
+                    <p>Phong trào Đông Dương Đại hội: nhân dân công khai gửi "dân nguyện" lên Pháp. Báo chí tiến bộ,
+                        sách cách mạng bùng phát. Đảng xây dựng mối liên hệ sâu rộng với quần chúng.</p>
+                </div>
+            </div>
+
+            <div class="video-block reveal">
+                <div class="video-header">
+                    <div class="video-icon">▶</div>
+                    <div>
+                        <div class="video-label">Video tư liệu</div>
+                        <div class="video-title">Cao trào Dân chủ 1936–1939</div>
+                    </div>
+                </div>
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/uMoQJ-Wksh4" title="Cao trào dân chủ 1936-1939"
+                        allowfullscreen loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <!-- QUIZ IV -->
+            <div class="quiz-block reveal" id="quiz4">
+                <div class="quiz-header">
+                    <div class="quiz-title-row">
+                        <span class="quiz-icon">📝</span>
+                        <span class="quiz-title">Kiểm tra – Phần IV</span>
+                    </div>
+                    <span class="quiz-progress-text" id="q4-prog">Câu 1 / 3</span>
+                </div>
+                <div class="quiz-body">
+                    <div id="q4-questions"></div>
+                    <div class="score-board" id="q4-score">
+                        <div class="score-num" id="q4-score-num">0/3</div>
+                        <div class="score-label">Điểm số của bạn</div>
+                        <div class="score-msg" id="q4-score-msg"></div>
+                        <br>
+                        <button class="quiz-btn secondary" onclick="resetQuiz('q4')">Làm lại</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== PHẦN V ===================== -->
+    <section class="period" id="phan5" data-roman="V">
+        <div class="container">
+            <div class="period-header reveal">
+                <div class="period-num">V</div>
+                <div class="period-meta">
+                    <span class="period-dates">1939 – 1941</span>
+                    <h2 class="period-name">Chuyển Hướng Chiến Lược và Mặt Trận Việt Minh</h2>
+                    <p class="period-tagline">Ngọn cờ đoàn kết toàn dân tộc trong giờ phút quyết định</p>
+                </div>
+            </div>
+            <div class="period-divider"></div>
+
+            <div class="key-facts reveal">
+                <div class="key-fact">
+                    <div class="kf-dot"></div><span>9/1940 – Nhật tiến vào Đông Dương</span>
+                </div>
+                <div class="key-fact">
+                    <div class="kf-dot"></div><span>2/1941 – Nguyễn Ái Quốc về nước</span>
+                </div>
+                <div class="key-fact">
+                    <div class="kf-dot"></div><span>10–19/5/1941 – Hội nghị TW8 tại Pắc Bó</span>
+                </div>
+                <div class="key-fact">
+                    <div class="kf-dot"></div><span>Thành lập Mặt trận Việt Minh</span>
+                </div>
+            </div>
+
+            <div class="content-grid reveal">
+                <div class="chapter">
+                    <div class="chapter-num">Chương 12</div>
+                    <div class="chapter-title">Chiến tranh thế giới thứ hai và Đông Dương</div>
+                    <p>Nhân dân Việt Nam sống dưới "một cổ hai tròng" – Pháp và Nhật. Hội nghị TW 11/1939 đặt giải phóng
+                        dân tộc lên hàng đầu, tạm gác ruộng đất, chuẩn bị khởi nghĩa vũ trang.</p>
+                </div>
+                <div class="chapter">
+                    <div class="chapter-num">Chương 13</div>
+                    <div class="chapter-title">Hội nghị TW 8 và Mặt trận Việt Minh</div>
+                    <p>Tháng 2/1941, Nguyễn Ái Quốc về Pắc Bó sau 30 năm. Hội nghị TW8 thành lập Việt Nam Độc lập Đồng
+                        minh (Việt Minh) – tổ chức đoàn kết mọi tầng lớp yêu nước không phân biệt đảng phái.</p>
+                </div>
+            </div>
+
+            <div class="quote-block reveal">
+                <p>Mặt trận Việt Minh nhanh chóng phát triển rộng rãi trong quần chúng nhân dân, từ miền núi đến miền
+                    xuôi, từ Bắc chí Nam. Phong trào "Việt Minh" trở thành ngọn cờ tập hợp sức mạnh toàn dân tộc.</p>
+                <div class="quote-attr">— Lịch sử Đảng Cộng sản Việt Nam</div>
+            </div>
+
+            <div class="video-block reveal">
+                <div class="video-header">
+                    <div class="video-icon">▶</div>
+                    <div>
+                        <div class="video-label">Video tư liệu</div>
+                        <div class="video-title">Hội nghị Trung ương 8 và Mặt trận Việt Minh</div>
+                    </div>
+                </div>
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/m8pvi2cxQyY" title="Mặt trận Việt Minh" allowfullscreen
+                        loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <!-- QUIZ V -->
+            <div class="quiz-block reveal" id="quiz5">
+                <div class="quiz-header">
+                    <div class="quiz-title-row">
+                        <span class="quiz-icon">📝</span>
+                        <span class="quiz-title">Kiểm tra – Phần V</span>
+                    </div>
+                    <span class="quiz-progress-text" id="q5-prog">Câu 1 / 3</span>
+                </div>
+                <div class="quiz-body">
+                    <div id="q5-questions"></div>
+                    <div class="score-board" id="q5-score">
+                        <div class="score-num" id="q5-score-num">0/3</div>
+                        <div class="score-label">Điểm số của bạn</div>
+                        <div class="score-msg" id="q5-score-msg"></div>
+                        <br>
+                        <button class="quiz-btn secondary" onclick="resetQuiz('q5')">Làm lại</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== PHẦN VI ===================== -->
+    <section class="period" id="phan6" data-roman="VI">
+        <div class="container">
+            <div class="period-header reveal">
+                <div class="period-num">VI</div>
+                <div class="period-meta">
+                    <span class="period-dates">1941 – 1945</span>
+                    <h2 class="period-name">Chuẩn Bị và Tổng Khởi Nghĩa Tháng Tám</h2>
+                    <p class="period-tagline">Thời cơ ngàn năm – dân tộc Việt Nam đứng lên</p>
+                </div>
+            </div>
+            <div class="period-divider"></div>
+
+            <div class="key-facts reveal">
+                <div class="key-fact">
+                    <div class="kf-dot"></div><span>22/12/1944 – Thành lập Đội VNTTGPQ</span>
+                </div>
+                <div class="key-fact">
+                    <div class="kf-dot"></div><span>9/3/1945 – Nhật đảo chính Pháp</span>
+                </div>
+                <div class="key-fact">
+                    <div class="kf-dot"></div><span>19/8/1945 – Hà Nội giành chính quyền</span>
+                </div>
+                <div class="key-fact">
+                    <div class="kf-dot"></div><span>2/9/1945 – Tuyên ngôn Độc lập</span>
+                </div>
+            </div>
+
+            <div class="content-grid reveal">
+                <div class="chapter">
+                    <div class="chapter-num">Chương 14–15</div>
+                    <div class="chapter-title">Xây dựng lực lượng vũ trang và căn cứ địa</div>
+                    <p>22/12/1944: Thành lập Đội Việt Nam Tuyên truyền Giải phóng quân do Võ Nguyên Giáp chỉ huy – tiền
+                        thân QĐND VN. Việt Bắc trở thành cái nôi cách mạng với nhiều chiến khu vững chắc.</p>
+                </div>
+                <div class="chapter">
+                    <div class="chapter-num">Chương 16</div>
+                    <div class="chapter-title">Nhật đảo chính Pháp – Thời cơ chín muồi</div>
+                    <p>9/3/1945: Nhật lật đổ Pháp. Chỉ thị "Nhật–Pháp bắn nhau" kêu gọi cao trào kháng Nhật. Nạn đói Ất
+                        Dậu cướp đi 2 triệu sinh mạng, thổi bùng ý chí đấu tranh toàn dân.</p>
+                </div>
+            </div>
+
+            <div class="content-grid reveal">
+                <div class="chapter">
+                    <div class="chapter-num">Chương 17</div>
+                    <div class="chapter-title">Tổng khởi nghĩa Tháng Tám 1945</div>
+                    <p>Nhật đầu hàng Đồng minh – thời cơ ngàn năm. Chỉ trong 15 ngày (14–28/8), khởi nghĩa thắng lợi
+                        toàn quốc. 19/8: Hà Nội; 23/8: Huế; 25/8: Sài Gòn. Bảo Đại thoái vị 25/8/1945.</p>
+                </div>
+                <div class="chapter">
+                    <div class="chapter-num">Chương 18</div>
+                    <div class="chapter-title">Khai sinh nước Việt Nam Dân chủ Cộng hòa</div>
+                    <p>2/9/1945 tại Quảng trường Ba Đình, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập, khai sinh Nhà
+                        nước dân chủ nhân dân đầu tiên ở Đông Nam Á – khép lại gần một thế kỷ nô lệ.</p>
+                </div>
+            </div>
+
+            <div class="quote-block reveal">
+                <p>Nước Việt Nam có quyền hưởng tự do và độc lập, và sự thật đã thành một nước tự do độc lập. Toàn thể
+                    dân tộc Việt Nam quyết đem tất cả tinh thần và lực lượng, tính mệnh và của cải để giữ vững quyền tự
+                    do, độc lập ấy.</p>
+                <div class="quote-attr">— Hồ Chí Minh, Tuyên ngôn Độc lập, 2/9/1945</div>
+            </div>
+
+            <div class="video-block reveal">
+                <div class="video-header">
+                    <div class="video-icon">▶</div>
+                    <div>
+                        <div class="video-label">Video tư liệu</div>
+                        <div class="video-title">Cách mạng Tháng Tám 1945 – Tuyên ngôn Độc lập</div>
+                    </div>
+                </div>
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/JF9Sgpc-uaI" title="Cách mạng Tháng Tám" allowfullscreen
+                        loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <!-- QUIZ VI -->
+            <div class="quiz-block reveal" id="quiz6">
+                <div class="quiz-header">
+                    <div class="quiz-title-row">
+                        <span class="quiz-icon">📝</span>
+                        <span class="quiz-title">Kiểm tra – Phần VI</span>
+                    </div>
+                    <span class="quiz-progress-text" id="q6-prog">Câu 1 / 4</span>
+                </div>
+                <div class="quiz-body">
+                    <div id="q6-questions"></div>
+                    <div class="score-board" id="q6-score">
+                        <div class="score-num" id="q6-score-num">0/4</div>
+                        <div class="score-label">Điểm số của bạn</div>
+                        <div class="score-msg" id="q6-score-msg"></div>
+                        <br>
+                        <button class="quiz-btn secondary" onclick="resetQuiz('q6')">Làm lại</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== KẾT LUẬN ===================== -->
+    <section class="conclusion" id="ketluan">
+        <div class="container" style="position:relative;z-index:1;">
+            <div class="section-header reveal">
+                <span class="section-eyebrow">Bài học lịch sử</span>
+                <h2 class="section-title">Kết Luận</h2>
+                <p
+                    style="color:rgba(250,243,224,0.55);font-style:italic;margin-top:0.8rem;max-width:600px;margin-left:auto;margin-right:auto;font-size:15px;line-height:1.7;">
+                    15 năm lãnh đạo đấu tranh của Đảng Cộng sản Việt Nam để lại những bài học lịch sử vô giá
+                </p>
+            </div>
+            <div class="lessons-grid reveal">
+                <div class="lesson-card">
+                    <div class="lesson-num">01</div>
+                    <div class="lesson-title">Giương cao ngọn cờ độc lập dân tộc</div>
+                    <div class="lesson-text">Đặt nhiệm vụ giải phóng dân tộc lên hàng đầu là sợi chỉ đỏ xuyên suốt, tạo
+                        nên sức mạnh đoàn kết toàn dân tộc.</div>
+                </div>
+                <div class="lesson-card">
+                    <div class="lesson-num">02</div>
+                    <div class="lesson-title">Sức mạnh đại đoàn kết toàn dân tộc</div>
+                    <div class="lesson-text">Mặt trận Việt Minh là nghệ thuật tập hợp lực lượng – đặt lợi ích dân tộc
+                        lên trên hết, đoàn kết mọi người yêu nước.</div>
+                </div>
+                <div class="lesson-card">
+                    <div class="lesson-num">03</div>
+                    <div class="lesson-title">Vận dụng sáng tạo chủ nghĩa Mác–Lênin</div>
+                    <div class="lesson-text">Không giáo điều, luôn linh hoạt và nhạy bén trước thay đổi tình hình. Ba
+                        lần chuyển hướng chiến lược kịp thời (1936, 1939, 1941).</div>
+                </div>
+                <div class="lesson-card">
+                    <div class="lesson-num">04</div>
+                    <div class="lesson-title">Chớp thời cơ, dũng cảm và kiên quyết</div>
+                    <div class="lesson-text">Khi thời cơ đến, quyết đoán không do dự. Kết hợp lực lượng chính trị và vũ
+                        trang, thành thị và nông thôn trong Tổng khởi nghĩa.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-star">★</div>
+        <div class="footer-title">Lãnh Đạo Quá Trình Đấu Tranh Giành Chính Quyền 1930–1945</div>
+        <div class="footer-sub">Nhóm 7</div>
+    </footer>
+
+    <script>
+        // ===== QUIZ DATA =====
+        const QUIZZES = {
+            q1: {
+                total: 4,
+                questions: [
+                    {
+                        q: "Đảng Cộng sản Việt Nam được thành lập vào ngày tháng năm nào?",
+                        opts: ["3/2/1930", "6/1/1930", "19/5/1930", "7/2/1930"],
+                        ans: 0,
+                        explain: "Ngày 3/2/1930 được lấy làm ngày thành lập Đảng Cộng sản Việt Nam, tại Hội nghị họp ở Cửu Long, Hồng Kông."
+                    },
+                    {
+                        q: "Nguyễn Ái Quốc đọc được Luận cương của Lênin về vấn đề dân tộc và thuộc địa vào năm nào?",
+                        opts: ["1911", "1917", "1920", "1925"],
+                        ans: 2,
+                        explain: "Năm 1920, Nguyễn Ái Quốc đọc được 'Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc và vấn đề thuộc địa' của Lênin và tìm thấy con đường cứu nước đúng đắn."
+                    },
+                    {
+                        q: "Tổ chức nào được Nguyễn Ái Quốc thành lập tại Quảng Châu năm 1925 để truyền bá chủ nghĩa Mác–Lênin?",
+                        opts: ["Đông Dương Cộng sản Đảng", "Hội Việt Nam Cách mạng Thanh niên", "Mặt trận Việt Minh", "An Nam Cộng sản Đảng"],
+                        ans: 1,
+                        explain: "Năm 1925, Nguyễn Ái Quốc thành lập Hội Việt Nam Cách mạng Thanh niên ở Quảng Châu, trực tiếp mở các lớp huấn luyện cán bộ."
+                    },
+                    {
+                        q: "Hội nghị thành lập Đảng diễn ra ở đâu?",
+                        opts: ["Hà Nội, Việt Nam", "Cửu Long, Hồng Kông", "Ma Cao, Trung Quốc", "Quảng Châu, Trung Quốc"],
+                        ans: 1,
+                        explain: "Hội nghị diễn ra tại Cửu Long, Hồng Kông (Trung Quốc), có đại biểu của Đông Dương Cộng sản Đảng và An Nam Cộng sản Đảng tham dự."
+                    }
+                ]
+            },
+            q2: {
+                total: 4,
+                questions: [
+                    {
+                        q: "Cuộc biểu tình ngày 12/9/1930 ở huyện Hưng Nguyên (Nghệ An) bị thực dân Pháp đàn áp bằng cách nào và có bao nhiêu người chết?",
+                        opts: ["Bắn súng – 100 người", "Ném bom máy bay – 217 người", "Đốt làng – 500 người", "Bắt giam – 0 người chết"],
+                        ans: 1,
+                        explain: "Ngày 12/9/1930, thực dân Pháp dùng máy bay ném bom đàn áp biểu tình ở Hưng Nguyên, làm 217 người chết."
+                    },
+                    {
+                        q: "Xô Viết Nghệ Tĩnh là gì?",
+                        opts: ["Một tổ chức Đảng", "Hình thức chính quyền cách mạng đầu tiên ở làng xã", "Một đơn vị quân đội", "Một tờ báo cách mạng"],
+                        ans: 1,
+                        explain: "Xô Viết Nghệ Tĩnh là hình thức chính quyền cách mạng đầu tiên của nhân dân ta, được thành lập ở cấp làng xã khi bộ máy tay sai tan rã."
+                    },
+                    {
+                        q: "Đâu KHÔNG phải là hoạt động của chính quyền Xô Viết Nghệ Tĩnh?",
+                        opts: ["Chia ruộng đất cho nông dân", "Mở lớp xóa mù chữ", "Gửi quân sang Pháp", "Thành lập đội tự vệ đỏ"],
+                        ans: 2,
+                        explain: "Xô Viết không có hoạt động gửi quân sang Pháp. Các hoạt động thực tế gồm: chia ruộng, bỏ thuế vô lý, xóa mù chữ, thành lập tự vệ đỏ."
+                    },
+                    {
+                        q: "Xô Viết Nghệ Tĩnh tồn tại trong khoảng bao lâu?",
+                        opts: ["2–3 tháng", "5–6 tháng", "1 năm", "2 năm"],
+                        ans: 1,
+                        explain: "Dù tồn tại không lâu (khoảng 5–6 tháng), Xô Viết Nghệ Tĩnh đã để lại những bài học vô cùng quý báu về xây dựng và bảo vệ chính quyền cách mạng."
+                    }
+                ]
+            },
+            q3: {
+                total: 3,
+                questions: [
+                    {
+                        q: "Đại hội đại biểu lần thứ nhất của Đảng họp vào tháng 3/1935 ở đâu?",
+                        opts: ["Hà Nội", "Hồng Kông", "Ma Cao (Trung Quốc)", "Pắc Bó"],
+                        ans: 2,
+                        explain: "Đại hội đại biểu lần thứ nhất của Đảng họp tại Ma Cao (Trung Quốc) tháng 3/1935, đánh dấu sự phục hồi hoàn toàn của phong trào."
+                    },
+                    {
+                        q: "Các nhà tù thực dân trong giai đoạn 1932–1935 có vai trò gì đối với cách mạng?",
+                        opts: ["Nơi phá hoại tổ chức Đảng", "Trường học cách mạng", "Nơi giam cầm vô ích", "Không có ý nghĩa gì"],
+                        ans: 1,
+                        explain: "Các nhà tù thực dân trở thành 'trường học cách mạng', nơi các chiến sĩ cộng sản tiếp tục học tập lý luận và tổ chức đấu tranh."
+                    },
+                    {
+                        q: "Năm 1931, lãnh tụ nào bị chính quyền Anh bắt tại Hồng Kông?",
+                        opts: ["Trần Phú", "Võ Nguyên Giáp", "Nguyễn Ái Quốc", "Trường Chinh"],
+                        ans: 2,
+                        explain: "Tháng 6/1931, Nguyễn Ái Quốc bị chính quyền Anh bắt tại Hồng Kông, khiến phong trào cách mạng gặp nhiều khó khăn hơn."
+                    }
+                ]
+            },
+            q4: {
+                total: 3,
+                questions: [
+                    {
+                        q: "Sự kiện nào ở Pháp tạo điều kiện thuận lợi cho phong trào cách mạng Đông Dương 1936–1939?",
+                        opts: ["Thế chiến II bùng nổ", "Mặt trận Bình dân Pháp lên cầm quyền", "Nhật chiếm Đông Dương", "Pháp trao trả độc lập"],
+                        ans: 1,
+                        explain: "Tháng 6/1936, Mặt trận Bình dân thắng cử và lên cầm quyền ở Pháp, thi hành chính sách tiến bộ: ân xá tù chính trị, nới lỏng quyền tự do."
+                    },
+                    {
+                        q: "Đảng đã chuyển sang hình thức đấu tranh nào trong giai đoạn 1936–1939?",
+                        opts: ["Đấu tranh bí mật hoàn toàn", "Đấu tranh công khai hợp pháp", "Khởi nghĩa vũ trang", "Đầu tranh ngoại giao"],
+                        ans: 1,
+                        explain: "Đảng khéo léo lợi dụng những quyền tự do dân chủ được nới lỏng để đấu tranh công khai, hợp pháp – thể hiện qua phong trào Đông Dương Đại hội và báo chí tiến bộ."
+                    },
+                    {
+                        q: "Phong trào Đông Dương Đại hội (1936) nhằm mục đích gì?",
+                        opts: ["Chuẩn bị vũ trang khởi nghĩa", "Gửi dân nguyện đòi quyền tự do, ân xá tù chính trị", "Liên minh với Nhật Bản", "Chống lại Mặt trận Bình dân Pháp"],
+                        ans: 1,
+                        explain: "Phong trào Đông Dương Đại hội: nhân dân công khai họp bàn và gửi 'dân nguyện' lên Chính phủ Pháp, đòi ân xá chính trị phạm, tự do ngôn luận, báo chí."
+                    }
+                ]
+            },
+            q5: {
+                total: 3,
+                questions: [
+                    {
+                        q: "Lãnh tụ Nguyễn Ái Quốc về nước vào tháng năm nào sau hơn 30 năm hoạt động ở nước ngoài?",
+                        opts: ["Tháng 9/1939", "Tháng 2/1941", "Tháng 5/1941", "Tháng 8/1945"],
+                        ans: 1,
+                        explain: "Tháng 2/1941, lãnh tụ Nguyễn Ái Quốc về nước sau hơn 30 năm hoạt động ở nước ngoài và trực tiếp chủ trì Hội nghị TW8."
+                    },
+                    {
+                        q: "Hội nghị Trung ương lần thứ 8 họp ở đâu?",
+                        opts: ["Ma Cao", "Quảng Châu", "Pắc Bó, Cao Bằng", "Tân Trào, Tuyên Quang"],
+                        ans: 2,
+                        explain: "Hội nghị lần thứ 8 họp tại Pắc Bó (Cao Bằng) từ ngày 10 đến 19/5/1941, do Nguyễn Ái Quốc trực tiếp chủ trì."
+                    },
+                    {
+                        q: "Mặt trận Việt Minh được thành lập dựa trên nguyên tắc nào?",
+                        opts: ["Chỉ dành cho đảng viên cộng sản", "Đoàn kết mọi người yêu nước không phân biệt đảng phái, dân tộc, tôn giáo", "Chỉ giai cấp công nhân", "Chỉ nông dân và trí thức"],
+                        ans: 1,
+                        explain: "Mặt trận Việt Minh là tổ chức đoàn kết toàn dân, không phân biệt đảng phái, dân tộc, tôn giáo, chỉ cần có lòng yêu nước và tán thành mục tiêu giành độc lập."
+                    }
+                ]
+            },
+            q6: {
+                total: 4,
+                questions: [
+                    {
+                        q: "Đội Việt Nam Tuyên truyền Giải phóng quân được thành lập vào ngày nào?",
+                        opts: ["9/3/1945", "22/12/1944", "19/8/1945", "2/9/1945"],
+                        ans: 1,
+                        explain: "Ngày 22/12/1944, theo chỉ thị của lãnh tụ Hồ Chí Minh, Đội Việt Nam Tuyên truyền Giải phóng quân được thành lập tại Cao Bằng, do Võ Nguyên Giáp chỉ huy."
+                    },
+                    {
+                        q: "Nạn đói năm Ất Dậu (1944–1945) đã cướp đi bao nhiêu sinh mạng?",
+                        opts: ["Hơn 500.000 người", "Hơn 1 triệu người", "Hơn 2 triệu người", "Hơn 3 triệu người"],
+                        ans: 2,
+                        explain: "Hơn 2 triệu người chết đói – một thảm họa chưa từng có trong lịch sử, do chính sách vơ vét của Nhật và Pháp gây ra."
+                    },
+                    {
+                        q: "Chỉ trong vòng bao nhiêu ngày, cuộc Tổng khởi nghĩa đã giành thắng lợi trên toàn quốc?",
+                        opts: ["7 ngày", "10 ngày", "15 ngày", "30 ngày"],
+                        ans: 2,
+                        explain: "Chỉ trong vòng 15 ngày (từ 14 đến 28/8/1945), cuộc Tổng khởi nghĩa đã giành thắng lợi hoàn toàn trong cả nước."
+                    },
+                    {
+                        q: "Tuyên ngôn Độc lập của nước Việt Nam Dân chủ Cộng hòa được đọc vào ngày nào và ở đâu?",
+                        opts: ["19/8/1945 tại Hà Nội", "25/8/1945 tại Huế", "2/9/1945 tại Quảng trường Ba Đình", "3/9/1945 tại Sài Gòn"],
+                        ans: 2,
+                        explain: "Ngày 2/9/1945, tại Quảng trường Ba Đình lịch sử ở Hà Nội, Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn Độc lập, khai sinh nước VNDCCH."
+                    }
+                ]
+            }
+        };
+
+        // ===== QUIZ STATE =====
+        const quizState = {};
+
+        function initQuiz(id) {
+            const data = QUIZZES[id];
+            quizState[id] = { current: 0, score: 0, answered: false };
+            renderQuestion(id);
+        }
+
+        function renderQuestion(id) {
+            const data = QUIZZES[id];
+            const state = quizState[id];
+            const container = document.getElementById(id + '-questions');
+            const prog = document.getElementById(id + '-prog');
+            const score = document.getElementById(id + '-score');
+
+            score.classList.remove('show');
+            container.innerHTML = '';
+
+            const q = data.questions[state.current];
+            prog.textContent = `Câu ${state.current + 1} / ${data.total}`;
+
+            const letters = ['A', 'B', 'C', 'D'];
+            const div = document.createElement('div');
+            div.className = 'question-area active';
+            div.innerHTML = `
+    <div class="question-number">Câu ${state.current + 1} / ${data.total}</div>
+    <div class="question-text">${q.q}</div>
+    <div class="options">
+      ${q.opts.map((opt, i) => `
+        <button class="option-btn" onclick="selectAnswer('${id}', ${i})" id="${id}-opt-${i}">
+          <span class="option-label">${letters[i]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('')}
+    </div>
+    <div class="feedback-box" id="${id}-fb"></div>
+    <div class="quiz-footer">
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" style="width:${((state.current) / data.total) * 100}%"></div>
+      </div>
+      <button class="quiz-btn primary" id="${id}-next-btn" style="display:none" onclick="nextQuestion('${id}')">
+        ${state.current < data.total - 1 ? 'Câu tiếp theo →' : 'Xem kết quả'}
+      </button>
+    </div>
+  `;
+            container.appendChild(div);
+            state.answered = false;
+        }
+
+        function selectAnswer(id, chosen) {
+            const data = QUIZZES[id];
+            const state = quizState[id];
+            if (state.answered) return;
+            state.answered = true;
+
+            const q = data.questions[state.current];
+            const fb = document.getElementById(id + '-fb');
+            const nextBtn = document.getElementById(id + '-next-btn');
+
+            // Disable all
+            for (let i = 0; i < q.opts.length; i++) {
+                const btn = document.getElementById(id + '-opt-' + i);
+                btn.disabled = true;
+            }
+
+            const correct = q.ans;
+            document.getElementById(id + '-opt-' + correct).classList.add('correct');
+
+            if (chosen === correct) {
+                state.score++;
+                fb.className = 'feedback-box correct-fb show';
+                fb.innerHTML = '✅ <strong>Chính xác!</strong> ' + q.explain;
+            } else {
+                document.getElementById(id + '-opt-' + chosen).classList.add('wrong');
+                fb.className = 'feedback-box wrong-fb show';
+                fb.innerHTML = '❌ <strong>Chưa đúng.</strong> ' + q.explain;
+            }
+
+            nextBtn.style.display = 'inline-block';
+        }
+
+        function nextQuestion(id) {
+            const data = QUIZZES[id];
+            const state = quizState[id];
+            state.current++;
+
+            if (state.current >= data.total) {
+                showScore(id);
+            } else {
+                renderQuestion(id);
+            }
+        }
+
+        function showScore(id) {
+            const data = QUIZZES[id];
+            const state = quizState[id];
+            const container = document.getElementById(id + '-questions');
+            const scoreBoard = document.getElementById(id + '-score');
+            const scoreNum = document.getElementById(id + '-score-num');
+            const scoreMsg = document.getElementById(id + '-score-msg');
+            const prog = document.getElementById(id + '-prog');
+
+            container.innerHTML = '';
+            prog.textContent = `Hoàn thành!`;
+
+            const pct = (state.score / data.total) * 100;
+            let msg = '';
+            if (pct === 100) msg = 'Xuất sắc! Bạn nắm vững hoàn toàn nội dung phần này. 🏆';
+            else if (pct >= 75) msg = 'Rất tốt! Bạn hiểu phần lớn nội dung. Hãy ôn lại những câu chưa đúng.';
+            else if (pct >= 50) msg = 'Khá tốt! Hãy đọc lại nội dung để củng cố thêm kiến thức.';
+            else msg = 'Cần ôn tập thêm. Hãy đọc lại phần này và thử lại nhé!';
+
+            scoreNum.textContent = `${state.score}/${data.total}`;
+            scoreMsg.textContent = msg;
+            scoreBoard.classList.add('show');
+        }
+
+        function resetQuiz(id) {
+            initQuiz(id);
+            document.getElementById(id + '-score').classList.remove('show');
+        }
+
+        // Init all quizzes
+        ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'].forEach(initQuiz);
+
+        // ===== SCROLL ANIMATIONS =====
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.08 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // ===== TIMELINE INTERACTIONS =====
+        function showPeriod(id) {
+            document.querySelectorAll('.period').forEach(p => p.classList.remove('active'));
+            const el = document.getElementById(id);
+            if (el) {
+                el.classList.add('active');
+                // scroll into view so user can read
+                el.scrollIntoView({behavior: 'smooth'});
+            }
+        }
+
+        document.querySelectorAll('.tl-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const target = item.getAttribute('data-target');
+                const img = item.getAttribute('data-img');
+                // update preview image
+                const imgEl = document.getElementById('timeline-img');
+                if (img) {
+                    imgEl.src = img;
+                    imgEl.style.display = 'block';
+                } else {
+                    imgEl.style.display = 'none';
+                }
+                // update overlay text
+                const title = item.getAttribute('data-title') || '';
+                const desc = item.getAttribute('data-desc') || '';
+                document.getElementById('preview-title').textContent = title;
+                document.getElementById('preview-subtitle').textContent = desc;
+
+                showPeriod(target);
+            });
+        });
+
+        // optionally show first period on load by uncommenting below
+        // showPeriod('phan1');
+
+        // ===== NAV =====
+        const nav = document.getElementById('mainNav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > window.innerHeight * 0.6) {
+                nav.classList.add('visible');
+            } else {
+                nav.classList.remove('visible');
+            }
+
+            // Active link
+            const sections = ['phan1', 'phan2', 'phan3', 'phan4', 'phan5', 'phan6', 'ketluan'];
+            const links = document.querySelectorAll('.nav-links a');
+            let current = '';
+            sections.forEach(id => {
+                const el = document.getElementById(id);
+                if (el && window.scrollY >= el.offsetTop - 200) current = id;
+            });
+            links.forEach(l => {
+                l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+            });
+        });
+
+        // augment nav links to show the corresponding section and preview image
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', e => {
+                const target = link.getAttribute('href').substring(1);
+                showPeriod(target);
+                // update preview image as if timeline item clicked
+                const item = document.querySelector(`.tl-item[data-target="${target}"]`);
+                if (item) {
+                    const img = item.getAttribute('data-img');
+                    const title = item.getAttribute('data-title') || '';
+                    const desc = item.getAttribute('data-desc') || '';
+                    const imgEl = document.getElementById('timeline-img');
+                    document.getElementById('preview-title').textContent = title;
+                    document.getElementById('preview-subtitle').textContent = desc;
+                    if (img) {
+                        imgEl.src = img;
+                        imgEl.style.display = 'block';
+                    } else {
+                        imgEl.style.display = 'none';
+                    }
+                }
+                e.preventDefault();
+            });
+        });
+    </script>
+</body>
+
+</html>
