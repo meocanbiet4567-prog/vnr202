@@ -172,6 +172,19 @@
             opacity: 0;
             animation: fadeUp 0.8s 0.7s ease forwards;
         }
+        .hero-button {
+            margin-top: 1.5rem;
+            padding: 0.8rem 1.6rem;
+            background: var(--red);
+            color: var(--white);
+            font-family: 'Oswald', sans-serif;
+            font-size: 14px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 4px;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.9s ease forwards;
+        }
 
         .hero-divider {
             width: 80px;
@@ -329,128 +342,111 @@
             color: var(--cream);
         }
 
-        .timeline-preview {
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-
-        .timeline-preview .preview-card {
-            position: relative;
-            display: inline-block;
-            max-width: 90vw;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-        }
-
-        .timeline-preview img {
-            display: block;
-            width: 100%;
-            height: auto;
-        }
-
-        .timeline-preview .card-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            padding: 1rem 1.5rem;
-            background: linear-gradient(180deg, transparent 0%, rgba(26,26,46,0.8) 80%);
-            color: var(--cream);
-            text-align: left;
-        }
-
-        .timeline-preview .card-title {
-            font-family: 'Oswald', sans-serif;
-            font-size: 18px;
-            font-weight: 700;
-        }
-
-        .timeline-preview .card-subtitle {
-            font-size: 14px;
-            margin-top: 0.3rem;
-            opacity: 0.85;
-        }
-
+        /* ── TIMELINE ROW ── */
         .timeline-row {
             display: flex;
-            gap: 0;
+            gap: 16px;
             max-width: 1100px;
             margin: 0 auto;
             position: relative;
+            flex-wrap: wrap;
+            justify-content: center;
         }
 
-        .timeline-row {
-            display: flex;
-            gap: 0;
-            max-width: 1100px;
-            margin: 0 auto;
-            position: relative;
-        }
-
+        /* Xóa đường kẻ ngang cũ vì giờ dùng card ảnh */
         .timeline-row::before {
-            content: '';
-            position: absolute;
-            top: 28px;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--red-dark), var(--gold), var(--red-dark));
+            display: none;
         }
 
+        /* ── MỖI ITEM ── */
         .tl-item {
-            flex: 1;
+            flex: 1 1 140px;
+            max-width: 180px;
+        }
+
+        /* ── CARD (ảnh + overlay) ── */
+        .tl-card {
+            display: block;
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            aspect-ratio: 3 / 4;
+            text-decoration: none;
+            cursor: pointer;
+            border: 2px solid rgba(183, 28, 28, 0.4);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        /* Ảnh luôn hiển thị */
+        .tl-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        /* Overlay mờ nhẹ mặc định để không che ảnh */
+        .tl-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top,
+                    rgba(100, 10, 10, 0.92) 0%,
+                    rgba(80, 10, 10, 0.5) 50%,
+                    transparent 100%);
             display: flex;
             flex-direction: column;
+            justify-content: flex-end;
             align-items: center;
-            padding: 0 0.5rem;
-            cursor: pointer;
-            transition: transform 0.2s;
-        }
-
-        .tl-item:hover {
-            transform: translateY(-4px);
-        }
-
-        .tl-dot {
-            width: 56px;
-            height: 56px;
-            border-radius: 50%;
-            background: var(--red-dark);
-            border: 3px solid var(--gold);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Oswald', sans-serif;
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--gold);
-            position: relative;
-            z-index: 1;
-            transition: all 0.3s;
+            padding: 14px 10px;
             text-align: center;
-            line-height: 1.2;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.35s ease, transform 0.35s ease;
         }
 
-        .tl-item:hover .tl-dot {
-            background: var(--red);
-            box-shadow: 0 0 20px rgba(183, 28, 28, 0.5);
+        .tl-dot-label {
+            font-family: 'Oswald', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 4px;
         }
 
         .tl-year {
             font-family: 'Oswald', sans-serif;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--gold);
-            margin-top: 0.7rem;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--cream);
+            line-height: 1.1;
+            margin-bottom: 5px;
         }
 
         .tl-label {
             font-size: 11px;
-            color: rgba(250, 243, 224, 0.55);
-            text-align: center;
-            margin-top: 0.3rem;
+            font-weight: 500;
+            color: rgba(250, 243, 224, 0.88);
             line-height: 1.4;
+            text-align: center;
+        }
+
+        /* ── HOVER STATES ── */
+        .tl-card:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 12px 32px rgba(183, 28, 28, 0.45);
+            border-color: var(--gold);
+        }
+
+        .tl-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .tl-card:hover .tl-overlay {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         /* ===== PERIOD SECTIONS ===== */
@@ -578,7 +574,7 @@
 
         .chapter-num {
             font-family: 'Oswald', sans-serif;
-            font-size: 11px;
+            font-size: 13px;
             letter-spacing: 0.3em;
             color: var(--gold);
             text-transform: uppercase;
@@ -587,7 +583,7 @@
 
         .chapter-title {
             font-family: 'Playfair Display', serif;
-            font-size: 16px;
+            font-size: 20px;
             font-weight: 700;
             color: var(--cream);
             margin-bottom: 0.8rem;
@@ -595,7 +591,7 @@
         }
 
         .chapter p {
-            font-size: 13.5px;
+            font-size: 15px;
             line-height: 1.8;
             color: rgba(250, 243, 224, 0.7);
         }
@@ -976,6 +972,14 @@
             position: relative;
             overflow: hidden;
         }
+        /* make conclusion text more prominent, comparable to chapter content */
+        .conclusion .section-title {
+            font-size: clamp(28px, 5vw, 48px);
+        }
+        .conclusion p {
+            font-size: 18px;
+            line-height: 1.8;
+        }
 
         .conclusion::before {
             content: '';
@@ -1140,59 +1144,91 @@
         </h1>
         <div class="hero-divider"></div>
         <p class="hero-subtitle">Từ Cao Trào Cách Mạng đến Cách Mạng Tháng Tám Thành Công</p>
+        <!-- <a class="hero-button" href="game/index.html">Chơi Game</a> -->
         <div class="scroll-cta" onclick="document.getElementById('timeline').scrollIntoView({behavior:'smooth'})">
             <span>KHÁM PHÁ</span>
             <div class="scroll-arrow"></div>
         </div>
     </section>
 
-    <!-- TIMELINE OVERVIEW -->
+    <!-- TIMELINE SECTION --->
     <section class="timeline-intro" id="timeline">
         <div class="container">
             <div class="section-header reveal">
                 <span class="section-eyebrow">Tổng quan</span>
                 <h2 class="section-title">15 Năm Lịch Sử Hào Hùng</h2>
             </div>
-            <!-- preview card shown when a timeline item is clicked -->
-            <div class="timeline-preview reveal" id="timeline-preview">
-                <div class="preview-card">
-                    <img id="timeline-img" src="" alt="" />
-                    <div class="card-overlay">
-                        <div class="card-title" id="preview-title"></div>
-                        <div class="card-subtitle" id="preview-subtitle"></div>
-                    </div>
-                </div>
-            </div>
+
             <div class="timeline-row reveal">
-                <div class="tl-item" data-target="phan1" data-img="https://cdn-images.vtv.vn/zoom/700_438/2020/6/8/photo-1-15916299088202067720891.jpg" data-title="Phần I" data-desc="Ra đời của Đảng">
-                    <div class="tl-dot">PHẦN<br>I</div>
-                    <div class="tl-year">1930</div>
-                    <div class="tl-label">Ra đời<br>của Đảng</div>
+                <div class="tl-item" data-target="phan1">
+                    <a href="#phan1" class="tl-card">
+                        <img src="https://cdn-images.vtv.vn/zoom/700_438/2020/6/8/photo-1-15916299088202067720891.jpg"
+                            alt="Ra đời của Đảng" />
+                        <div class="tl-overlay">
+                            <div class="tl-dot-label">PHẦN I</div>
+                            <div class="tl-year">1930</div>
+                            <div class="tl-label">Ra đời<br>của Đảng</div>
+                        </div>
+                    </a>
                 </div>
-                <div class="tl-item" data-target="phan2" data-img="https://i0.wp.com/tapchisonglam.vn/wp-content/uploads/2025/09/Xo-viet-NT.jpg?ssl=1" data-title="Phần II" data-desc="Xô Viết Nghệ Tĩnh">
-                    <div class="tl-dot">PHẦN<br>II</div>
-                    <div class="tl-year">1930–1931</div>
-                    <div class="tl-label">Xô Viết<br>Nghệ Tĩnh</div>
+
+                <div class="tl-item" data-target="phan2">
+                    <a href="#phan2" class="tl-card">
+                        <img src="https://i0.wp.com/tapchisonglam.vn/wp-content/uploads/2025/09/Xo-viet-NT.jpg?ssl=1"
+                            alt="Xô Viết Nghệ Tĩnh" />
+                        <div class="tl-overlay">
+                            <div class="tl-dot-label">PHẦN II</div>
+                            <div class="tl-year">1930–1931</div>
+                            <div class="tl-label">Xô Viết<br>Nghệ Tĩnh</div>
+                        </div>
+                    </a>
                 </div>
-                <div class="tl-item" data-target="phan3" data-img="https://vietjack.com/giai-bai-tap-lich-su-12/images/ly-thuyet-phong-trao-cach-mang-1930-1935-1.PNG" data-title="Phần III" data-desc="Thoái trào và Phục hồi">
-                    <div class="tl-dot">PHẦN<br>III</div>
-                    <div class="tl-year">1932–1935</div>
-                    <div class="tl-label">Thoái trào<br>& Phục hồi</div>
+
+                <div class="tl-item" data-target="phan3">
+                    <a href="#phan3" class="tl-card">
+                        <img src="https://vietjack.com/giai-bai-tap-lich-su-12/images/ly-thuyet-phong-trao-cach-mang-1930-1935-1.PNG"
+                            alt="Thoái trào và Phục hồi" />
+                        <div class="tl-overlay">
+                            <div class="tl-dot-label">PHẦN III</div>
+                            <div class="tl-year">1932–1935</div>
+                            <div class="tl-label">Thoái trào<br>& Phục hồi</div>
+                        </div>
+                    </a>
                 </div>
-                <div class="tl-item" data-target="phan4" data-img="https://dinhnghia.com.vn/wp-content/uploads/2022/08/phong-trao-dan-chu-1936-den-1939.3.webp" data-title="Phần IV" data-desc="Cao trào Dân chủ">
-                    <div class="tl-dot">PHẦN<br>IV</div>
-                    <div class="tl-year">1936–1939</div>
-                    <div class="tl-label">Cao trào<br>Dân chủ</div>
+
+                <div class="tl-item" data-target="phan4">
+                    <a href="#phan4" class="tl-card">
+                        <img src="https://dinhnghia.com.vn/wp-content/uploads/2022/08/phong-trao-dan-chu-1936-den-1939.3.webp"
+                            alt="Cao trào Dân chủ" />
+                        <div class="tl-overlay">
+                            <div class="tl-dot-label">PHẦN IV</div>
+                            <div class="tl-year">1936–1939</div>
+                            <div class="tl-label">Cao trào<br>Dân chủ</div>
+                        </div>
+                    </a>
                 </div>
-                <div class="tl-item" data-target="phan5" data-img="https://media.thanhtra.com.vn/public/data/images/0/2020/08/26/thangbientap/8a1.jpg?w=600&h=400" data-title="Phần V" data-desc="Chuyển hướng Chiến lược">
-                    <div class="tl-dot">PHẦN<br>V</div>
-                    <div class="tl-year">1939–1941</div>
-                    <div class="tl-label">Chuyển hướng<br>Chiến lược</div>
+
+                <div class="tl-item" data-target="phan5">
+                    <a href="#phan5" class="tl-card">
+                        <img src="https://media.thanhtra.com.vn/public/data/images/0/2020/08/26/thangbientap/8a1.jpg?w=600&h=400"
+                            alt="Chuyển hướng Chiến lược" />
+                        <div class="tl-overlay">
+                            <div class="tl-dot-label">PHẦN V</div>
+                            <div class="tl-year">1939–1941</div>
+                            <div class="tl-label">Chuyển hướng<br>Chiến lược</div>
+                        </div>
+                    </a>
                 </div>
-                <div class="tl-item" data-target="phan6" data-img="https://vnp.1cdn.vn/2023/08/18/ttxvn_19thang8-3-.jpg" data-title="Phần VI" data-desc="Tổng Khởi Nghĩa">
-                    <div class="tl-dot">PHẦN<br>VI</div>
-                    <div class="tl-year">1941–1945</div>
-                    <div class="tl-label">Tổng Khởi<br>Nghĩa</div>
+
+                <div class="tl-item" data-target="phan6">
+                    <a href="#phan6" class="tl-card">
+                        <img src="https://vnp.1cdn.vn/2023/08/18/ttxvn_19thang8-3-.jpg" alt="Tổng Khởi Nghĩa" />
+                        <div class="tl-overlay">
+                            <div class="tl-dot-label">PHẦN VI</div>
+                            <div class="tl-year">1941–1945</div>
+                            <div class="tl-label">Tổng Khởi<br>Nghĩa</div>
+                        </div>
+                    </a>
                 </div>
             </div>
         </div>
@@ -2076,28 +2112,13 @@
             if (el) {
                 el.classList.add('active');
                 // scroll into view so user can read
-                el.scrollIntoView({behavior: 'smooth'});
+                el.scrollIntoView({ behavior: 'smooth' });
             }
         }
 
         document.querySelectorAll('.tl-item').forEach(item => {
             item.addEventListener('click', () => {
                 const target = item.getAttribute('data-target');
-                const img = item.getAttribute('data-img');
-                // update preview image
-                const imgEl = document.getElementById('timeline-img');
-                if (img) {
-                    imgEl.src = img;
-                    imgEl.style.display = 'block';
-                } else {
-                    imgEl.style.display = 'none';
-                }
-                // update overlay text
-                const title = item.getAttribute('data-title') || '';
-                const desc = item.getAttribute('data-desc') || '';
-                document.getElementById('preview-title').textContent = title;
-                document.getElementById('preview-subtitle').textContent = desc;
-
                 showPeriod(target);
             });
         });
@@ -2127,31 +2148,20 @@
             });
         });
 
-        // augment nav links to show the corresponding section and preview image
+        // augment nav links to show the corresponding section and update active styling
         document.querySelectorAll('.nav-links a').forEach(link => {
             link.addEventListener('click', e => {
                 const target = link.getAttribute('href').substring(1);
                 showPeriod(target);
-                // update preview image as if timeline item clicked
-                const item = document.querySelector(`.tl-item[data-target="${target}"]`);
-                if (item) {
-                    const img = item.getAttribute('data-img');
-                    const title = item.getAttribute('data-title') || '';
-                    const desc = item.getAttribute('data-desc') || '';
-                    const imgEl = document.getElementById('timeline-img');
-                    document.getElementById('preview-title').textContent = title;
-                    document.getElementById('preview-subtitle').textContent = desc;
-                    if (img) {
-                        imgEl.src = img;
-                        imgEl.style.display = 'block';
-                    } else {
-                        imgEl.style.display = 'none';
-                    }
-                }
+
+                // apply active class immediately on click
+                document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+
                 e.preventDefault();
             });
         });
-        //asdasdasds
+
     </script>
 </body>
 
